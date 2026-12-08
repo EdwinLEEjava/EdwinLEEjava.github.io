@@ -195,6 +195,7 @@
   .d-imgs.n1 img { aspect-ratio: auto; grid-column: span 2; width: auto; max-width: 100%; justify-self: start; }
   .d-imgs img[src*="pv-plan"], .d-imgs img[src*="pv-group"] { object-fit: contain; background: #f6f2ea; }
   .d-imgs video { grid-column: 1 / -1; width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+  .d-imgs video::cue { font-size: clamp(13px, 2.6vw, 33px); }
   .d-plan { width: 100%; max-width: 760px; margin-top: 24px; border-collapse: collapse; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
   .d-plan th, .d-plan td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--hair); }
   .d-plan thead th { color: var(--grey); border-top: 1px solid var(--hair); }
@@ -370,7 +371,7 @@ const WORKS = [
       "以地面预警、锁向亮边、刀光和音效提示出手，并用 HUD 记录首击时间与有效命中"
     ],
     sections: [
-      { h: "白盒实机演示", text: "2 分 33 秒的 Unity 原型录屏。左上角记录 Boss 阶段、最近招式、力竭原因及反击命中数。", video: true },
+      { h: "白盒实机演示", text: "2 分 33 秒的 Unity 原型录屏。左上角记录 Boss 阶段、最近招式、力竭原因及反击命中数。视频默认显示中文讲解字幕，可在播放器中关闭。", video: true },
       {
         h: "阶段与十字斩杀",
         text: "Boss 在警觉后确认视线，从首次冲刺进入交战。常规招式在近身三连、传送突袭与蓄力冲刺间切换。血量阈值将十字斩杀加入队列，当前招式与已获得的力竭窗口结算完毕后依次执行。",
@@ -400,7 +401,7 @@ const WORKS = [
       { h: "试玩设计", text: "首轮让玩家自行读招，观察其是否能识别预警锁向以及是否主动前压反击。重复测试时对照同站位的短、长力竭，记录首击用时和有效命中数，再分别测试单斩、双斩与追踪连斩的读招节奏。" }
     ],
     facts: { 类型: "第三人称动作 · Boss 战", 引擎: "Unity（C#）", 职责: "战斗策划 · 原型实现", 状态: "可玩原型" },
-    video: "assets/strike-jaeger-demo.mp4", poster: "assets/strike-jaeger-poster.jpg",
+    video: "assets/strike-jaeger-demo.mp4", poster: "assets/strike-jaeger-poster.jpg", subtitles: "assets/strike-jaeger-zh.vtt",
     links: [["完整战斗策划案（飞书）", "https://vcncye8tqeb6.feishu.cn/wiki/Wh4mw9WZQiyqBJkIh4vcNsxonMb"]]
   },
   {
@@ -736,7 +737,7 @@ function openWork(id) {
           </table>` : ""}
         </div>
       </div>
-      ${sec.video && w.video ? `<div class="d-imgs n1"><video src="${w.video}" poster="${w.poster || ""}" aria-labelledby="dSection${k}" controls playsinline preload="metadata"><a href="${w.video}">打开 MP4 视频</a></video></div>` : ""}
+      ${sec.video && w.video ? `<div class="d-imgs n1"><video src="${w.video}" poster="${w.poster || ""}" aria-labelledby="dSection${k}" controls playsinline preload="metadata">${w.subtitles ? `<track kind="subtitles" src="${w.subtitles}" srclang="zh-Hans" label="中文（敌人行为讲解）" default>` : ""}<a href="${w.video}">打开 MP4 视频</a></video></div>` : ""}
       ${sec.compare ? cmpHTML(sec.compare) : ""}
       ${sec.imgs ? `<div class="d-imgs n${sec.imgs.length}">${sec.imgs.map(u => `<img src="${u}" alt="${sec.h}" loading="lazy">`).join("")}</div>` : ""}`).join("")}
     ${imgs.length ? `<div class="d-imgs">${imgs.join("")}</div>` : ""}
